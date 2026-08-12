@@ -1,0 +1,4 @@
+interface:
+  display_name: "Goalhouse"
+  short_description: "Make every Codex Goal teach the next one"
+  default_prompt: "Use $goalhouse to recall similar completed Goals, choose the smallest durable orchestration plane, and close with an evidence-backed 검사맡기기 패킷."

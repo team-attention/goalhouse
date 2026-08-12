@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Goalhouse · two orchestration planes and one compounding loop",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [40, 90],
+    "cols": 11,
+    "gapX": 28,
+    "gapY": 140,
+    "cellW": 120,
+    "cellH": 60
+  },
+  "components": [
+    {
+      "id": "solDispatch",
+      "type": "backend",
+      "label": "Sol",
+      "sublabel": "shape + delegate",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "terra",
+      "type": "backend",
+      "label": "Terra",
+      "sublabel": "build + verify",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "luna",
+      "type": "backend",
+      "label": "Luna",
+      "sublabel": "search + transform",
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "solReview",
+      "type": "backend",
+      "label": "Sol",
+      "sublabel": "integrate + decide",
+      "row": 1,
+      "col": 4
+    },
+    {
+      "id": "homeDispatch",
+      "type": "backend",
+      "label": "Home",
+      "sublabel": "route + handoff",
+      "row": 1,
+      "col": 6
+    },
+    {
+      "id": "taskA",
+      "type": "cloud",
+      "label": "Codex task A",
+      "sublabel": "durable context",
+      "row": 0,
+      "col": 8
+    },
+    {
+      "id": "taskB",
+      "type": "cloud",
+      "label": "Codex task B",
+      "sublabel": "durable context",
+      "row": 2,
+      "col": 8
+    },
+    {
+      "id": "homeReview",
+      "type": "backend",
+      "label": "Home",
+      "sublabel": "wait + episode receipt",
+      "row": 1,
+      "col": 10
+    },
+    {
+      "id": "episodeStore",
+      "type": "database",
+      "label": "Goal episodes",
+      "sublabel": "private append-only ledger",
+      "row": 3,
+      "col": 4
+    },
+    {
+      "id": "inspectionPacket",
+      "type": "frontend",
+      "label": "검사맡기기 패킷",
+      "sublabel": "request → change → proof → gaps",
+      "row": 3,
+      "col": 7
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Plane 1 · within one session",
+      "wraps": ["solDispatch", "terra", "luna", "solReview"]
+    },
+    {
+      "kind": "region",
+      "label": "Plane 2 · across Codex tasks",
+      "wraps": ["homeDispatch", "taskA", "taskB", "homeReview"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "delegateTerra",
+      "from": "solDispatch",
+      "to": "terra",
+      "label": "bounded task",
+      "variant": "emphasis"
+    },
+    {
+      "id": "delegateLuna",
+      "from": "solDispatch",
+      "to": "luna",
+      "label": "bounded task",
+      "variant": "emphasis"
+    },
+    {
+      "id": "terraResult",
+      "from": "terra",
+      "to": "solReview",
+      "label": "artifact + proof"
+    },
+    {
+      "id": "lunaResult",
+      "from": "luna",
+      "to": "solReview",
+      "label": "artifact + proof"
+    },
+    {
+      "id": "handoffA",
+      "from": "homeDispatch",
+      "to": "taskA",
+      "label": "bounded handoff",
+      "variant": "emphasis"
+    },
+    {
+      "id": "handoffB",
+      "from": "homeDispatch",
+      "to": "taskB",
+      "label": "bounded handoff",
+      "variant": "emphasis"
+    },
+    {
+      "id": "receiptA",
+      "from": "taskA",
+      "to": "homeReview",
+      "label": "compact receipt"
+    },
+    {
+      "id": "receiptB",
+      "from": "taskB",
+      "to": "homeReview",
+      "label": "compact receipt"
+    },
+    {
+      "id": "sessionCheckpoint",
+      "from": "solReview",
+      "to": "episodeStore",
+      "label": "checkpoint",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "labelAt": [755, 520]
+    },
+    {
+      "id": "recall",
+      "from": "episodeStore",
+      "to": "solDispatch",
+      "label": "recall before next Goal",
+      "variant": "emphasis",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [[20, 720], [20, 320]],
+      "labelAt": [90, 570]
+    },
+    {
+      "id": "inspect",
+      "from": "episodeStore",
+      "to": "inspectionPacket",
+      "label": "gates + evidence",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight",
+      "labelAt": [920, 685]
+    }
+  ]
+}

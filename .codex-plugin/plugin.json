@@ -1,0 +1,29 @@
+{
+  "name": "goalhouse",
+  "version": "0.1.0",
+  "description": "Recall past Codex Goal episodes, choose between in-session and Command Center orchestration, and close work with evidence.",
+  "author": {
+    "name": "Team Attention",
+    "url": "https://github.com/team-attention"
+  },
+  "homepage": "https://github.com/team-attention/goalhouse",
+  "repository": "https://github.com/team-attention/goalhouse",
+  "license": "MIT",
+  "keywords": ["codex", "goal", "orchestration", "multi-agent", "command-center", "sol", "terra", "luna"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Goalhouse",
+    "shortDescription": "Make every Codex Goal teach the next one.",
+    "longDescription": "Goalhouse reconstructs privacy-safe Goal episodes from local Codex history, recalls the nearest prior runs before planning, routes work within one session or across durable Codex tasks, and produces a compact evidence-first inspection packet before completion.",
+    "developerName": "Team Attention",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://github.com/team-attention/goalhouse",
+    "defaultPrompt": [
+      "Use Goalhouse to recall similar Goals and choose the smallest durable orchestration plane.",
+      "Run this as a Sol-led Goal with Terra and Luna workers, then give me the inspection packet.",
+      "Route this from my Command Center to the right Codex task and monitor the compact receipt."
+    ],
+    "brandColor": "#76B900"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "goalhouse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compound past Codex Goal episodes into better orchestration decisions.",
+  "type": "module",
+  "bin": {
+    "goalhouse": "./skills/goalhouse/scripts/episodes.ts"
+  },
+  "scripts": {
+    "goalhouse": "bun skills/goalhouse/scripts/episodes.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.2"
+  }
+}
