@@ -30,7 +30,7 @@ Use direct execution when the work is one coherent, short task. Do not create a 
 
 Use **Plane 1 — one session** when work shares a workspace and synthesis point but has independent bounded lanes:
 
-- Sol owns objective, decomposition, irreversible decisions, integration, and native Goal completion.
+- Sol owns objective, decomposition, irreversible decisions, integration, and the native Goal completion decision. This ownership is policy-level unless the host can deny Goal mutation tools to workers and attest caller identity.
 - Terra owns a coherent implementation, analysis, or verification lane.
 - Luna owns high-volume search, transformation, or repeatable checks only when the runtime actually exposes Luna.
 - Use `fork_turns: "none"` for model overrides. Give every worker explicit ownership, expected artifact, verification, stop rule, and compact return.
@@ -83,12 +83,12 @@ bun scripts/episodes.ts ready --episode "<thread_id>:<native_created_at>"
 bun scripts/episodes.ts close-receipt --episode "<thread_id>:<native_created_at>" --actor sol
 ```
 
-The `ready` command exits with an error unless the latest checkpoint for every required gate passed, has at least one evidence locator, and has no unresolved `missing` item. `close-receipt` repeats that audit and writes a Sol-only receipt immediately before Sol calls the host Goal API. Goalhouse cannot intercept a direct host tool call, so worker contracts must omit Goal mutation tools whenever the runtime supports tool restriction. Do not mark the Goal complete without the receipt. Ask for explicit approval only for irreversible or external actions, or when the user asked to inspect before proceeding.
+The `ready` command exits with an error unless the latest checkpoint for every required gate passed, has at least one evidence locator, and has no unresolved `missing` item. `close-receipt` repeats that audit and records Sol's declared intent immediately before Sol calls the host Goal API. It is not authenticated provenance. Goalhouse cannot intercept a direct host tool call, so worker contracts must omit Goal mutation tools whenever the runtime supports tool restriction. After the native call, run `sync` and confirm the episode's native status is `complete`; only a host with worker tool denial plus caller attestation can prove Sol-only closure. Otherwise report it honestly as best-effort policy compliance. Ask for explicit approval only for irreversible or external actions, or when the user asked to inspect before proceeding.
 
 ## Finish and compound
 
 1. Audit every gate against current artifacts.
 2. Generate the 검사맡기기 패킷.
-3. Only Sol calls native Goal completion after all required gates have evidence.
-4. Run `sync` once more so terminal cost and status enter the local ledger.
+3. Sol records completion intent and calls native Goal completion after all required gates have evidence.
+4. Run `sync` once more and verify native `status: complete` so terminal cost and status enter the local ledger.
 5. Leave raw episodes private. Promote only reviewed, generalized patterns to project knowledge.

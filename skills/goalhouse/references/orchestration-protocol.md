@@ -14,7 +14,7 @@ stop_rule: when to return instead of expanding scope
 return: artifact + verification + blocker
 ```
 
-Run independent lanes concurrently. Sol keeps integration context and is the only role that decides whether the parent Goal is complete.
+Run independent lanes concurrently. Sol keeps integration context and is the only role that decides whether the parent Goal is complete. Enforce this by denying Goal mutation tools to workers when the host supports it. Without host caller attestation, describe Sol-only closure as best-effort policy rather than proven provenance.
 
 Terra is the default builder/analyst/verifier. Luna is for high-volume, easy-to-check work when Luna is actually exposed by the runtime. A missing Luna route is a capability fact, not a reason to pretend another model is Luna.
 

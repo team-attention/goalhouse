@@ -20,7 +20,7 @@ An actual local reconstruction on 2026-08-12 found 42 Goal episodes: 37 complete
 
 ### 1. One session: Sol → Terra / Luna
 
-Sol owns the objective, decomposition, integration, verifier, and native Goal status. Terra receives coherent implementation/analysis/verification lanes. Luna receives high-volume, easily checked search or transformation lanes when the runtime actually exposes Luna. Workers return `artifact + verification + blocker`; they do not each receive a micro-Goal.
+Sol owns the objective, decomposition, integration, verifier, and native Goal status decision. Terra receives coherent implementation/analysis/verification lanes. Luna receives high-volume, easily checked search or transformation lanes when the runtime actually exposes Luna. Workers return `artifact + verification + blocker`; they do not each receive a micro-Goal. Sol-only closure is enforceable only when the host can deny Goal mutation tools to workers and attest the caller; otherwise Goalhouse labels it best-effort.
 
 ### 2. Command Center / Home → Codex tasks
 
