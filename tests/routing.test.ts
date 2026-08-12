@@ -29,8 +29,8 @@ describe("Home route decisions", () => {
   });
 
   test("accepts locator-only compact receipts and rejects raw payloads", () => {
-    expect(validateReceipt({ taskId: "task-a", status: "complete", artifactLocators: ["/work/client-a/result.md"], evidenceBoundary: "public sources only", decisionNeeded: null, nextReview: null }).ok).toBe(true);
+    expect(validateReceipt({ taskId: "task-a", status: "complete", artifactLocators: ["/work/client-a/result.md"], evidenceBoundary: "approved-locators-only", decisionNeeded: null, nextReview: null }).ok).toBe(true);
     expect(validateReceipt({ taskId: "task-a", status: "complete", artifactLocators: ["the full private transcript says ..."], evidenceBoundary: "raw transcript", decisionNeeded: null, nextReview: null } as any).ok).toBe(false);
-    expect(validateReceipt({ taskId: "task-a", status: "complete", artifactLocators: ["/work/client-a/result.md"], evidenceBoundary: "public sources only", decisionNeeded: "full meeting notes: secret", nextReview: "full email content: secret" } as any).ok).toBe(false);
+    expect(validateReceipt({ taskId: "task-a", status: "complete", artifactLocators: ["/work/client-a/result.md"], evidenceBoundary: "approved-locators-only", decisionNeeded: "Acquisition price 4.2M buyer Northstar seller Acme", nextReview: "full email content: secret" } as any).ok).toBe(false);
   });
 });

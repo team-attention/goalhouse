@@ -532,6 +532,9 @@ async function main() {
   if ((command === "sync" || command === "recall") && ["client-confidential", "legal-private"].includes(privacyClass ?? "") && !args.includes("--store")) {
     throw new Error(`${privacyClass} history access requires a dedicated --store`);
   }
+  if (command === "sync" && ["client-confidential", "legal-private"].includes(privacyClass ?? "") && multiFlag(args, "--root").length === 0) {
+    throw new Error(`${privacyClass} sync requires at least one explicit --root; global session roots are forbidden`);
+  }
   if (command === "sync") {
     const roots = multiFlag(args, "--root");
     const defaultRoots = [join(homedir(), ".codex", "sessions"), join(homedir(), ".codex", "archived_sessions")];

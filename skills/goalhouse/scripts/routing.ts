@@ -32,6 +32,9 @@ export function decideRoute(input: { requested: RouteTuple; inspected?: Inspecte
 }
 
 const locatorPattern = /^(?:\/[A-Za-z0-9._~()\- /]+|https?:\/\/\S+|[0-9a-f]{8}-[0-9a-f-]{20,})$/i;
+const evidenceBoundaries = new Set(["public-only", "approved-locators-only", "no-payload-shared", "not-applicable"]);
+const decisionStates = new Set(["none", "sol-review-required", "user-decision-required", "authority-required"]);
+const reviewStates = new Set(["none", "after-sol-review", "after-user-decision", "after-authority-grant", "scheduled"]);
 
 export function validateReceipt(value: unknown): { ok: boolean; errors: string[] } {
   const errors: string[] = [];
@@ -41,11 +44,9 @@ export function validateReceipt(value: unknown): { ok: boolean; errors: string[]
   for (const key of Object.keys(receipt)) if (!allowed.has(key)) errors.push(`unexpected field: ${key}`);
   if (typeof receipt.taskId !== "string" || !receipt.taskId) errors.push("taskId required");
   if (!Array.isArray(receipt.artifactLocators) || receipt.artifactLocators.some((item) => typeof item !== "string" || !locatorPattern.test(item) || item.length > 500)) errors.push("artifactLocators must contain locators only");
-  if (typeof receipt.evidenceBoundary !== "string" || /raw transcript|full transcript|message body/i.test(receipt.evidenceBoundary)) errors.push("evidenceBoundary must not contain raw payload claims");
+  if (typeof receipt.evidenceBoundary !== "string" || !evidenceBoundaries.has(receipt.evidenceBoundary)) errors.push("evidenceBoundary must be a closed enum");
   if (typeof receipt.status !== "string" || !["complete", "blocked", "needs-decision", "in-progress"].includes(receipt.status)) errors.push("status must be compact enum");
-  for (const field of ["decisionNeeded", "nextReview"] as const) {
-    const value = receipt[field];
-    if (value !== null && (typeof value !== "string" || value.length > 120 || /\s{4,}|full |transcript|email content|meeting notes|message body|\n/i.test(value))) errors.push(`${field} must be null or a short redacted status`);
-  }
+  if (receipt.decisionNeeded !== null && (typeof receipt.decisionNeeded !== "string" || !decisionStates.has(receipt.decisionNeeded))) errors.push("decisionNeeded must be null or a closed enum");
+  if (receipt.nextReview !== null && (typeof receipt.nextReview !== "string" || !reviewStates.has(receipt.nextReview))) errors.push("nextReview must be null or a closed enum");
   return { ok: errors.length === 0, errors };
 }

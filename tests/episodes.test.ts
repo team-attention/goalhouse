@@ -169,4 +169,21 @@ describe("Goal compounding", () => {
     expect(await process.exited).not.toBe(0);
     expect(await new Response(process.stderr).text()).toContain("requires --scope approved");
   });
+
+  test("CLI rejects confidential sync without an explicit root even with approval and a dedicated store", async () => {
+    const store = await tempStore();
+    const process = Bun.spawn([
+      "bun",
+      new URL("../skills/goalhouse/scripts/episodes.ts", import.meta.url).pathname,
+      "sync",
+      "--privacy-class",
+      "client-confidential",
+      "--scope",
+      "approved",
+      "--store",
+      store,
+    ], { stdout: "pipe", stderr: "pipe" });
+    expect(await process.exited).not.toBe(0);
+    expect(await new Response(process.stderr).text()).toContain("requires at least one explicit --root");
+  });
 });

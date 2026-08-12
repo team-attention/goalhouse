@@ -44,7 +44,9 @@ Execute the host-tool flow in this order:
 5. perform one bounded compact wait;
 6. validate a receipt containing only `taskId`, `status`, `artifactLocators`, `evidenceBoundary`, `decisionNeeded`, and `nextReview`.
 
-For `client-confidential` and `legal-private`, global episode recall is opt-in. Use only an approved route-specific ledger or no history.
+Receipt text is intentionally non-expressive: `evidenceBoundary`, `decisionNeeded`, and `nextReview` are closed enums, while `artifactLocators` accepts locators only. Put substantive details in the destination artifact, never in the cross-task receipt.
+
+For `client-confidential` and `legal-private`, global episode recall is opt-in. `sync` requires both an approved explicit `--root` and a dedicated `--store`; it never falls back to global roots. Use only an approved route-specific ledger or no history.
 
 ## Task creation boundary
 

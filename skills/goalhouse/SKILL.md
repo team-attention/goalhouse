@@ -22,7 +22,7 @@ Only run this workflow when the user explicitly invokes Goal or one of the orche
 3. Normalize the current request into explicit gates and evidence locators. Define the verifier before creating a native Goal.
 4. Choose exactly one execution plane using the decision below.
 
-For `client-confidential` or `legal-private` work, do not run an unscoped global `sync` or recall. Use only an explicitly approved task/route locator and its dedicated ledger, or proceed without history and say `no_relevant_history`.
+For `client-confidential` or `legal-private` work, do not run an unscoped global `sync` or recall. `sync` requires `--scope approved`, at least one explicit `--root`, and a dedicated `--store`; it never falls back to global roots. Use only an explicitly approved task/route locator and its dedicated ledger, or proceed without history and say `no_relevant_history`.
 
 ## Choose the execution plane
 
