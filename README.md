@@ -26,6 +26,8 @@ Sol owns the objective, decomposition, integration, verifier, and native Goal st
 
 A Home task is router-only. It resolves a task by `domain × privacy × workspace × task kind`, sends a bounded handoff, monitors compact status, and returns artifact locators. The domain task may then run its own Sol → Terra/Luna loop. Mixed or privacy-drifted tasks are quarantined instead of accumulating more context.
 
+The pattern was calibrated against the user's long-lived Home task `019f40e2-e5ae-78b3-9d5f-f9520ad48343`: 34 days, 139 user turns, and zero native Goals. That evidence is why Home remains a durable router rather than becoming another Goal loop.
+
 Creating a user-visible Codex task requires an explicit user request or standing Command Center authority.
 
 ## One personal taste: 검사맡기기 패킷
