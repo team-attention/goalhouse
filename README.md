@@ -68,10 +68,11 @@ bun run goalhouse close-receipt --episode "<thread_id>:<native_created_at>" --ac
 
 ## Install the skill
 
-Until the repository is published, symlink the canonical skill into a Codex skill directory:
+Clone the public repository and symlink the canonical skill into a Codex skill directory:
 
 ```bash
-ln -s "/absolute/path/to/goalhouse/skills/goalhouse" "$HOME/.codex/skills/goalhouse"
+git clone https://github.com/team-attention/goalhouse.git
+ln -s "$PWD/goalhouse/skills/goalhouse" "$HOME/.codex/skills/goalhouse"
 ```
 
 The canonical skill is [`skills/goalhouse/SKILL.md`](skills/goalhouse/SKILL.md). Detailed contracts live in [`episode-contract.md`](skills/goalhouse/references/episode-contract.md) and [`orchestration-protocol.md`](skills/goalhouse/references/orchestration-protocol.md).
