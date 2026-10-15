@@ -1,6 +1,6 @@
 ---
 name: goalhouse
-description: Recall privacy-safe Codex Goal episodes and route explicit long-running work across either Sol-led in-session Terra/Luna workers or a Home/Command Center that controls durable Codex tasks. Use when the user explicitly asks for Goal, Goal-history reuse, Sol/Terra/Luna orchestration, a Home or Command Center session, cross-task delegation, or an evidence-backed completion review. Do not activate Goal for ordinary one-shot tasks.
+description: "Recall privacy-safe Codex Goal episodes or coordinate explicitly requested long-running Goal work. Does not start Goals for ordinary tasks."
 ---
 
 # Goalhouse
